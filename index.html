@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Дом массажа и СПА — макеты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: Manrope, sans-serif;
+    color: #1c1916;
+    background: #ece7e1;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 48px 24px 72px; }
+  p.kicker {
+    margin: 0 0 8px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: #6d655e;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 48px;
+  }
+  .lead { margin: 12px 0 0; max-width: 640px; color: #4e4944; font-size: 16px; line-height: 1.55; }
+  .list { margin: 36px 0 0; display: grid; gap: 16px; }
+  article {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px 28px;
+    align-items: center;
+    padding: 22px 24px;
+    background: #f7f4ef;
+  }
+  h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 30px;
+  }
+  article p { margin: 6px 0 0; color: #5c564f; font-size: 14px; line-height: 1.5; }
+  .actions { display: flex; gap: 8px; }
+  a.btn {
+    display: inline-block;
+    padding: 10px 14px;
+    text-decoration: none;
+    font-size: 14px;
+    color: #1c1916;
+    background: transparent;
+    border: 1px solid #d9d0c6;
+  }
+  a.btn.go { background: #1c1916; color: #f7f4ef; border-color: #1c1916; }
+  .hint { margin: 28px 0 0; color: #6d655e; font-size: 13px; line-height: 1.5; max-width: 640px; }
+  @media (max-width: 680px) {
+    article { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <p class="kicker">Дом массажа и СПА</p>
+    <h1>Макеты для печати</h1>
+    <p class="lead">Таблички, визитки и прайс в трёх одинаковых стилях: слоновая кость, ночь и шёлк. Каждый лист можно сохранить в PDF или отправить на принтер.</p>
+    <div class="list">
+      <article>
+        <div>
+          <h2>Таблички на дверь</h2>
+          <p>Три макета. При печати каждый вариант ложится на свою страницу A4.</p>
+        </div>
+        <div class="actions">
+          <a class="btn go" href="door-sign/index.html">Открыть</a>
+          <a class="btn" href="door-sign/index.html?print=1">PDF или печать</a>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h2>Визитки</h2>
+          <p>Лицо и оборот, 90×50 мм. На печати пара стоит рядом, один вариант на страницу.</p>
+        </div>
+        <div class="actions">
+          <a class="btn go" href="cards/index.html">Открыть</a>
+          <a class="btn" href="cards/index.html?print=1">PDF или печать</a>
+        </div>
+      </article>
+      <article>
+        <div>
+          <h2>Прайс-листы</h2>
+          <p>Три листа формата A4. Каждый вариант печатается на отдельной странице.</p>
+        </div>
+        <div class="actions">
+          <a class="btn go" href="price/index.html">Открыть</a>
+          <a class="btn" href="price/index.html?print=1">PDF или печать</a>
+        </div>
+      </article>
+    </div>
+    <p class="hint">В окне печати выберите «Сохранить как PDF» или свой принтер. Чтобы шёлк, чёрный фон и рамки отпечатались, включите фоновую графику.</p>
+  </div>
+</body>
+</html>

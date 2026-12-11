@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Табличка на дверь — Дом массажа и СПА</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&family=Marck+Script&family=Poiret+One&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #1c1916;
+    --muted: #6d655e;
+    --paper: #f6f3ee;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Manrope, sans-serif;
+    color: var(--ink);
+    background: #ece7e1;
+  }
+  header {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 36px 28px 8px;
+  }
+  header p.kicker {
+    margin: 0 0 8px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  header h1 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 40px;
+    letter-spacing: -0.02em;
+  }
+  header .lead {
+    margin: 10px 0 0;
+    max-width: 720px;
+    color: #4e4944;
+    font-size: 15px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+  .gallery {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 28px 64px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .card { }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .meta h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 26px;
+  }
+  .meta span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .note {
+    margin: 10px 0 0;
+    color: #5c564f;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 760px;
+  }
+
+  /* scenes */
+  .scene {
+    border-radius: 4px;
+    overflow: hidden;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 48px 24px;
+  }
+  .scene-ivory {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,0.08), transparent 30%),
+      #7d5e58;
+  }
+  .scene-night {
+    background:
+      linear-gradient(180deg, #f7f5f2 0%, #efeae4 70%, #d9d3cb 100%);
+  }
+  .scene-olive {
+    background:
+      linear-gradient(180deg, #d8cfc3 0%, #cfc4b6 55%, #b7ab9c 100%);
+    min-height: 520px;
+  }
+  .floor {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 120px;
+    background: linear-gradient(180deg, #b9b3ac, #a39d96);
+  }
+  .scene-night .floor { display: none; }
+  .scene-olive .floor {
+    height: 90px;
+    background: linear-gradient(180deg, #b3a898, #9d9286);
+  }
+  .scene-silk { background: #1a1614; min-height: 760px; }
+  .scene-silk .floor { display: none; }
+
+  /* VARIANT 1 */
+  .frame {
+    position: relative;
+    z-index: 1;
+    width: 430px;
+    background: #f7f4ef;
+    padding: 14px;
+    box-shadow:
+      0 30px 50px rgba(40, 20, 16, 0.35),
+      0 2px 0 rgba(255,255,255,0.35) inset;
+  }
+  .frame-inner {
+    border: 10px solid #c6a894;
+    padding: 36px 28px 22px;
+    text-align: center;
+    color: #2a2420;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+  }
+  .v1-script {
+    font-family: "Marck Script", cursive;
+    font-size: 92px;
+    line-height: 0.85;
+    color: #b18472;
+    margin: 8px 0 0;
+    font-weight: 400;
+  }
+  .v1-sub {
+    margin: 14px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    letter-spacing: 0.28em;
+    text-transform: lowercase;
+    font-size: 15px;
+    color: #6a5b54;
+  }
+  .v1-services {
+    margin: 26px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 24px;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  .v1-hours-label {
+    margin: 36px 0 0;
+    letter-spacing: 0.34em;
+    font-size: 12px;
+    color: #6e625c;
+  }
+  .v1-hours {
+    margin: 8px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    letter-spacing: 0.04em;
+    font-weight: 500;
+  }
+  .v1-days {
+    margin: 6px 0 0;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: #4d4541;
+  }
+  .v1-off {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #7a6e68;
+  }
+  .v1-book {
+    margin: 22px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #5c514c;
+  }
+  .v1-qr-row {
+    margin-top: auto;
+    padding-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+  }
+  .qr-block { width: 118px; }
+  .qr-block img, .qr-block .qr {
+    width: 118px;
+    height: 118px;
+    background: #fff;
+    display: block;
+  }
+  .qr-cap {
+    margin-top: 6px;
+    font-family: "Marck Script", cursive;
+    font-size: 26px;
+    color: #8d6d60;
+    line-height: 1;
+  }
+  .v1-foot {
+    margin: 16px -28px -22px;
+    background: #c6a894;
+    color: #3d2e28;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 10px 12px 11px;
+  }
+
+  /* VARIANT 2 */
+  .plaque {
+    position: relative;
+    z-index: 1;
+    width: 460px;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.16), transparent 42%),
+      linear-gradient(165deg, #2a2a2a 0%, #141414 45%, #0c0c0c 100%);
+    color: #e7d7b0;
+    padding: 54px 36px 28px;
+    text-align: center;
+    box-shadow:
+      0 28px 50px rgba(40, 32, 24, 0.28),
+      0 1px 0 rgba(255,255,255,0.25);
+    min-height: 640px;
+    display: flex;
+    flex-direction: column;
+  }
+  .gold {
+    background: linear-gradient(180deg, #f8edd4 0%, #e4c98a 38%, #b8904a 62%, #f0e0b4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .v2-mark {
+    width: 42px;
+    height: 28px;
+    margin: 0 auto 4px;
+  }
+  .v2-script {
+    font-family: "Marck Script", cursive;
+    font-size: 86px;
+    line-height: 0.9;
+    margin: 0;
+  }
+  .v2-word {
+    margin: 2px 0 0;
+    font-family: "Poiret One", sans-serif;
+    font-size: 42px;
+    letter-spacing: 0.42em;
+    padding-left: 0.42em;
+  }
+  .v2-line {
+    width: 210px;
+    height: 1px;
+    margin: 16px auto 8px;
+    background: linear-gradient(90deg, transparent, #c6a56a, transparent);
+  }
+  .v2-studio {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.38em;
+    text-transform: uppercase;
+    color: #cbb88a;
+  }
+  .v2-label {
+    margin: 48px 0 0;
+    font-family: "Poiret One", sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.28em;
+  }
+  .v2-every {
+    margin: 18px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 26px;
+    letter-spacing: 0.12em;
+  }
+  .v2-time {
+    margin: 8px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 40px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+  .v2-off {
+    margin: 8px 0 0;
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #b7a47a;
+  }
+  .v2-rule {
+    width: 180px;
+    height: 1px;
+    margin: 36px auto 22px;
+    background: linear-gradient(90deg, transparent, #c6a56a 20%, #c6a56a 80%, transparent);
+  }
+  .v2-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 8px 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+  }
+  .v2-row small {
+    font-family: Manrope, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .ico {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  .v2-addr {
+    margin-top: auto;
+    padding-top: 28px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #a89470;
+  }
+
+  /* VARIANT 3 */
+  .stone {
+    position: relative;
+    z-index: 1;
+    width: 980px;
+    max-width: calc(100% - 24px);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 30%),
+      #f3efe6;
+    color: #2c3428;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 420px;
+    box-shadow:
+      0 24px 40px rgba(60, 48, 32, 0.22),
+      inset 0 0 0 1px rgba(90, 78, 58, 0.18);
+  }
+  .stone-side {
+    background: #3e4a38;
+    color: #f3efe6;
+    padding: 36px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .leaf { width: 54px; height: 54px; }
+  .stone-side .brand {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 0.95;
+    margin: 18px 0 0;
+  }
+  .stone-side .brand span {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 28px;
+    margin-top: 6px;
+  }
+  .stone-side .side-foot {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .stone-main {
+    padding: 32px 36px 28px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px 28px;
+    align-content: center;
+  }
+  .stone-main h3 {
+    margin: 0 0 8px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6d7464;
+    font-weight: 600;
+  }
+  .stone-main p {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    line-height: 1.15;
+  }
+  .stone-main .small {
+    font-family: Manrope, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #3d4436;
+    margin-top: 6px;
+  }
+  .stone-main .span2 { grid-column: 1 / -1; }
+  .olive-rule {
+    height: 1px;
+    background: #c9c2b2;
+    margin: 4px 0;
+  }
+
+  /* VARIANT 4 · шёлк */
+  .silk-sign {
+    position: relative;
+    z-index: 1;
+    width: 430px;
+    min-height: 680px;
+    padding: 46px 28px 26px;
+    text-align: center;
+    color: #fbf7f3;
+    background: #2a0c0a url("../price/silk.jpg") center center / cover no-repeat;
+    box-shadow: 0 28px 50px rgba(20, 8, 6, .45);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  .silk-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+  .silk-sign .script {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 58px;
+    line-height: 1;
+    letter-spacing: .02em;
+    text-transform: none;
+    text-shadow: 0 2px 12px rgba(40, 8, 6, .35);
+  }
+  .silk-sign .brand {
+    margin: 8px 0 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: .42em;
+    text-transform: uppercase;
+  }
+  .silk-box { margin: 0; padding: 0; }
+  .silk-box .lbl {
+    margin: 0;
+    font-family: Manrope, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+  }
+  .silk-box .big {
+    margin: 10px 0 0;
+    font-family: Manrope, sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
+  }
+  .silk-box + .silk-box .big { font-size: 30px; }
+  .silk-box .sub {
+    margin: 10px 0 0;
+    font-family: Manrope, sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: .06em;
+    line-height: 1.45;
+  }
+  .silk-sign .tg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .silk-sign .tg svg { width: 16px; height: 16px; flex: none; }
+  .silk-sign .addr {
+    margin: 0 0 8px;
+    font-family: Manrope, sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: .06em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .site {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; gap: 18px; align-items: center;
+    padding: 12px 28px;
+    background: #f7f4ef;
+    border-bottom: 1px solid #e4ddd4;
+    font-size: 14px;
+  }
+  .site a { color: #1c1916; text-decoration: none; }
+  .site a[aria-current="page"] { font-weight: 600; }
+  .site button {
+    margin-left: auto; border: 0; cursor: pointer;
+    background: #1c1916; color: #f7f4ef;
+    padding: 8px 14px; font: inherit;
+  }
+  @page { size: A4 portrait; margin: 12mm; }
+  @media print {
+    .site, header, footer.page, .note, .meta { display: none !important; }
+    body { background: #fff; }
+    .gallery { padding: 0; gap: 0; max-width: none; }
+    .scene {
+      min-height: 0; padding: 0; background: none !important;
+      break-after: page;
+    }
+    .floor { display: none !important; }
+    .frame, .plaque, .silk-sign { box-shadow: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  footer.page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px 48px;
+    color: #6a635c;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+  <nav class="site">
+    <a href="../index.html">Все макеты</a>
+    <a href="../door-sign/index.html" aria-current="page">Таблички</a>
+    <a href="../cards/index.html">Визитки</a>
+    <a href="../price/index.html">Прайс</a>
+    <button type="button" onclick="window.print()">Сохранить PDF или печать</button>
+  </nav>
+  <header>
+    <p class="kicker">Табличка на дверь · этап 1</p>
+    <h1>Дом массажа и СПА</h1>
+    <p class="lead">Три макета таблички. Халтуринская ул., 7а к2, цокольный этаж. Шёлковый — в том же стиле, что прайс.</p>
+  </header>
+
+  <main class="gallery">
+    <section class="card">
+      <div class="meta">
+        <h2>Вариант 1 · Слоновая кость</h2>
+        <span>вертикальная рамка</span>
+      </div>
+      <div class="scene scene-ivory">
+        <div class="floor"></div>
+        <article class="frame">
+          <div class="frame-inner">
+            <p class="v1-script">дом</p>
+            <p class="v1-sub">массажа и спа</p>
+            <p class="v1-services">массаж лица<br>и тела</p>
+            <p class="v1-hours-label">ЧАСЫ РАБОТЫ</p>
+            <p class="v1-hours">10:00 – 23:00</p>
+            <p class="v1-days">пн, вт, чт, сб, вс</p>
+            <p class="v1-off">ср и пт — выходной</p>
+            <p class="v1-book">по предварительной записи</p>
+            <div class="v1-qr-row">
+              <div class="qr-block">
+                <img src="qr-telegram.svg" alt="QR на Telegram" />
+                <div class="qr-cap">запись</div>
+              </div>
+              <div class="qr-block">
+                <img src="qr-phone.svg" alt="QR на телефон" />
+                <div class="qr-cap">звонок</div>
+              </div>
+            </div>
+            <div class="v1-foot">Халтуринская ул., 7а к2 · цокольный этаж</div>
+          </div>
+        </article>
+      </div>
+      <p class="note">Светлая табличка в раме: пудровый рукописный знак, крупное время и два кода — Telegram и звонок. Ближе к первому примеру, но со своим цветом и одной нижней планкой адреса.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta">
+        <h2>Вариант 2 · Ночь</h2>
+        <span>чёрная табличка, золото</span>
+      </div>
+      <div class="scene scene-night">
+        <article class="plaque">
+          <svg class="v2-mark" viewBox="0 0 64 40" aria-hidden="true">
+            <path d="M32 4c2 6 6 10 12 12-6 2-10 6-12 12-2-6-6-10-12-12 6-2 10-6 12-12z" fill="#e4c98a"/>
+            <path d="M46 8c1 3 3 5 6 6-3 1-5 3-6 6-1-3-3-5-6-6 3-1 5-3 6-6z" fill="#f3e6c4"/>
+          </svg>
+          <p class="v2-script gold">Дом</p>
+          <p class="v2-word gold">СПА</p>
+          <div class="v2-line"></div>
+          <p class="v2-studio">массаж лица и тела</p>
+          <p class="v2-label gold">РЕЖИМ РАБОТЫ</p>
+          <p class="v2-every gold">пн · вт · чт · сб · вс</p>
+          <p class="v2-time gold">с 10:00 до 23:00</p>
+          <p class="v2-off">ср и пт — выходной</p>
+          <div class="v2-rule"></div>
+          <div class="v2-row gold">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#e4c98a" d="M6.6 3.5h2.2l1.4 3.4-1.6 1a12 12 0 0 0 5.5 5.5l1-1.6 3.4 1.4v2.2c0 .8-.7 1.6-1.5 1.6C9.6 16.9 3.5 10.8 3.5 5c0-.8.8-1.5 1.6-1.5z"/>
+            </svg>
+            <span>8 977 521 07 20</span>
+          </div>
+          <div class="v2-row gold">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#e4c98a" d="M21 5.5 3.8 12.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.8-1.5-1.4zM9.2 14.3l8.7-5.5c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2-1.5-4.6z"/>
+            </svg>
+            <span>dom_massage_and_spa</span>
+          </div>
+          <p class="v2-addr">Халтуринская 7а к2 · цокольный этаж<br>по предварительной записи</p>
+        </article>
+      </div>
+      <p class="note">Тёмная табличка с золотым набором: знак, режим, телефон и Telegram без кодов. Ближе ко второму примеру, с другим знаком и другой сеткой текста.</p>
+    </section>
+
+    <section class="card">
+      <div class="meta">
+        <h2>Вариант 4 · Шёлк</h2>
+        <span>как прайс</span>
+      </div>
+      <div class="scene scene-silk">
+        <article class="silk-sign">
+          <div class="silk-main">
+            <div>
+              <p class="script">Дом массажа</p>
+              <p class="brand">и спа</p>
+            </div>
+            <div class="silk-box">
+              <p class="lbl">Режим работы</p>
+              <p class="big">10:00 – 23:00</p>
+              <p class="sub">ПН, ВТ, ЧТ, СБ, ВС<br>СР И ПТ — ВЫХОДНОЙ</p>
+            </div>
+            <div class="silk-box">
+              <p class="lbl">Запись</p>
+              <p class="big">+7 977 521-07-20</p>
+              <p class="sub tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" d="M21 5.5 3.8 12.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.8-1.5-1.4z"/></svg>t.me/dom_massage_and_spa</p>
+            </div>
+          </div>
+          <p class="addr">Халтуринская ул., 7а к2 · цокольный этаж<br>по предварительной записи</p>
+        </article>
+      </div>
+      <p class="note">Тот же шёлк, что на прайсе. Текст набран крупным прямым шрифтом, как на примере таблички: режим, время, телефон и адрес.</p>
+    </section>
+  </main>
+  <footer class="page">
+    Текст с карточки 2ГИС и открытых справочников: +7 977 521-07-20, Telegram dom_massage_and_spa, запись заранее. Часы: пн, вт, чт, сб, вс 10:00–23:00, ср и пт выходной. Если на 2ГИС режим другой — напишите, поправлю до визитки.
+  </footer>
+<script>
+  if (new URLSearchParams(location.search).has("print")) {
+    window.addEventListener("load", () => setTimeout(() => window.print(), 700));
+  }
+</script>
+</body>
+</html>
