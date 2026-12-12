@@ -148,6 +148,14 @@
     margin: 8px 0 0;
     font-weight: 400;
   }
+  .v1-script::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 1px;
+    margin: 14px auto 0;
+    background: #c6a894;
+  }
   .v1-sub {
     margin: 14px 0 0;
     font-family: "Cormorant Garamond", serif;
@@ -189,11 +197,23 @@
     color: #7a6e68;
   }
   .v1-book {
-    margin: 22px 0 0;
-    font-family: "Cormorant Garamond", serif;
-    font-style: italic;
+    margin: 10px 0 0;
+    font-family: Manrope, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #6e625c;
+  }
+  .v1-phone {
+    margin: 12px 0 0;
+    font-family: Manrope, sans-serif;
+    font-weight: 600;
     font-size: 18px;
-    color: #5c514c;
+    letter-spacing: 0.03em;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1, "tnum" 1;
   }
   .v1-qr-row {
     margin-top: auto;
@@ -287,10 +307,10 @@
     letter-spacing: 0.28em;
   }
   .v2-every {
-    margin: 18px 0 0;
+    margin: 28px 0 0;
     font-family: "Cormorant Garamond", serif;
-    font-size: 26px;
-    letter-spacing: 0.12em;
+    font-size: 18px;
+    letter-spacing: 0.06em;
   }
   .v2-time {
     margin: 8px 0 0;
@@ -309,7 +329,7 @@
   .v2-rule {
     width: 180px;
     height: 1px;
-    margin: 36px auto 22px;
+    margin: 10px auto 22px;
     background: linear-gradient(90deg, transparent, #c6a56a 20%, #c6a56a 80%, transparent);
   }
   .v2-row {
@@ -573,10 +593,9 @@
             <p class="v1-sub">массажа и спа</p>
             <p class="v1-services">массаж лица<br>и тела</p>
             <p class="v1-hours-label">ЧАСЫ РАБОТЫ</p>
-            <p class="v1-hours">10:00 – 23:00</p>
-            <p class="v1-days">пн, вт, чт, сб, вс</p>
-            <p class="v1-off">ср и пт — выходной</p>
+            <p class="v1-hours">10:00 – 22:00</p>
             <p class="v1-book">по предварительной записи</p>
+            <p class="v1-phone">+7 977 521-07-20</p>
             <div class="v1-qr-row">
               <div class="qr-block">
                 <img src="qr-telegram.svg" alt="QR на Telegram" />
@@ -610,9 +629,8 @@
           <div class="v2-line"></div>
           <p class="v2-studio">массаж лица и тела</p>
           <p class="v2-label gold">РЕЖИМ РАБОТЫ</p>
-          <p class="v2-every gold">пн · вт · чт · сб · вс</p>
-          <p class="v2-time gold">с 10:00 до 23:00</p>
-          <p class="v2-off">ср и пт — выходной</p>
+          <p class="v2-time gold">с 10:00 до 22:00</p>
+          <p class="v2-every gold">по предварительной записи</p>
           <div class="v2-rule"></div>
           <div class="v2-row gold">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
@@ -624,7 +642,7 @@
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="#e4c98a" d="M21 5.5 3.8 12.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.8-1.5-1.4zM9.2 14.3l8.7-5.5c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2-1.5-4.6z"/>
             </svg>
-            <span>dom_massage_and_spa</span>
+            <span>Aline_nok</span>
           </div>
           <p class="v2-addr">Халтуринская 7а к2 · цокольный этаж<br>по предварительной записи</p>
         </article>
@@ -646,23 +664,23 @@
             </div>
             <div class="silk-box">
               <p class="lbl">Режим работы</p>
-              <p class="big">10:00 – 23:00</p>
-              <p class="sub">ПН, ВТ, ЧТ, СБ, ВС<br>СР И ПТ — ВЫХОДНОЙ</p>
+              <p class="big">10:00 – 22:00</p>
+              <p class="sub">по предварительной записи</p>
             </div>
             <div class="silk-box">
               <p class="lbl">Запись</p>
               <p class="big">+7 977 521-07-20</p>
-              <p class="sub tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" d="M21 5.5 3.8 12.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.8-1.5-1.4z"/></svg>t.me/dom_massage_and_spa</p>
+              <p class="sub tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4efe6" d="M21 5.5 3.8 12.1c-1.2.5-1.2 1.2-.2 1.5l4.4 1.4 1.7 5.2c.2.7.1.9.8.9.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.2-.4-1.8-1.5-1.4z"/></svg>t.me/Aline_nok</p>
             </div>
           </div>
-          <p class="addr">Халтуринская ул., 7а к2 · цокольный этаж<br>по предварительной записи</p>
+          <p class="addr">Халтуринская ул., 7а к2 · цокольный этаж</p>
         </article>
       </div>
       <p class="note">Тот же шёлк, что на прайсе. Текст набран крупным прямым шрифтом, как на примере таблички: режим, время, телефон и адрес.</p>
     </section>
   </main>
   <footer class="page">
-    Текст с карточки 2ГИС и открытых справочников: +7 977 521-07-20, Telegram dom_massage_and_spa, запись заранее. Часы: пн, вт, чт, сб, вс 10:00–23:00, ср и пт выходной. Если на 2ГИС режим другой — напишите, поправлю до визитки.
+    Режим 10:00–22:00, по предварительной записи. Телефон +7 977 521-07-20. Запись в Telegram: @Aline_nok.
   </footer>
 <script>
   if (new URLSearchParams(location.search).has("print")) {
